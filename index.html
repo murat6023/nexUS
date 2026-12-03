@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS | Gaming Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090c12;color:#fff;font-family:Arial,sans-serif}
+header{height:72px;background:#101620;border-bottom:1px solid #283343;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:10}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px;cursor:pointer}.logo span{color:#ed354e}
+nav{display:flex;gap:23px}
+nav a{color:#abb4c1;text-decoration:none;font-size:13px;cursor:pointer}
+nav a:hover{color:#ed354e}
+button{cursor:pointer;font-family:inherit}
+.login{background:#202b3b;color:white;border:1px solid #394659;padding:11px 18px;border-radius:5px}
+.hero{min-height:350px;padding:75px 9%;background:linear-gradient(90deg,#090c12 5%,#090c12e8 55%,#090c1240),url('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/library_hero.jpg') center/cover}
+.hero small{color:#ed4058;letter-spacing:4px}
+.hero h1{font-size:52px;margin:20px 0}
+.hero h1 span{color:#ed354e}
+.hero p{color:#a8b1bf;line-height:1.8;max-width:540px}
+.primary{background:#ed354e;border:0;color:white;padding:14px 23px;border-radius:5px;font-weight:bold}
+.primary:hover{background:#ff5369}
+.container{max-width:1250px;margin:40px auto;padding:0 22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:40px}
+.stat,.panel{background:#111823;border:1px solid #283342;padding:20px;border-radius:8px}
+.stat strong{font-size:25px;display:block;margin-bottom:7px}
+.stat span{font-size:12px;color:#8995a6}
+.head{display:flex;justify-content:space-between;align-items:center}
+.head h2{font-size:23px}
+.head span{color:#8995a6;font-size:12px}
+.search{width:100%;padding:15px;background:#111823;border:1px solid #293443;color:white;border-radius:6px;margin:12px 0;outline:none}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 24px}
+.filter{background:#171f2c;color:#abb5c4;border:1px solid #303b4c;padding:10px 17px;border-radius:5px}
+.filter.active,.filter:hover{background:#ed354e;color:white;border-color:#ed354e}
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.game{background:#111823;border:1px solid #283342;border-radius:8px;overflow:hidden;transition:.2s}
+.game:hover{transform:translateY(-4px);border-color:#69778d}
+.game img{width:100%;height:165px;object-fit:cover;display:block;background:#202b3a}
+.gamebody{padding:16px}
+.gamebody h3{margin:7px 0 9px;font-size:17px}
+.gamebody p{font-size:12px;color:#929eae;line-height:1.6;min-height:38px}
+.meta{display:flex;justify-content:space-between;color:#a4afbd;font-size:11px;margin:15px 0}
+.gamebody button{width:100%;background:#202b3a;color:white;border:1px solid #39475a;padding:11px;border-radius:5px}
+.gamebody button:hover{background:#ed354e}
+.tag{color:#ff7588;font-size:10px}
+.bottom{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:40px}
+.panel p{color:#929eae;font-size:13px;line-height:1.8}
+.update{padding:12px 0;border-bottom:1px solid #283342;font-size:13px;color:#b5bfcc}
+.update span{color:#ed5367;float:right}
+footer{text-align:center;color:#697487;padding:35px;font-size:12px;border-top:1px solid #242d3a;margin-top:50px}
+
+/* OYUN DETAY SAYFASI */
+#detail{display:none;max-width:1150px;margin:35px auto;padding:0 22px}
+.back{background:#202b3b;color:white;border:1px solid #394659;padding:12px 18px;border-radius:5px;margin-bottom:20px}
+.detail-hero{height:280px;border-radius:10px;overflow:hidden;position:relative;background:#151d29}
+.detail-hero img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.detail-title{position:absolute;bottom:25px;left:30px}
+.detail-title h1{font-size:38px;margin:10px 0}
+.detail-content{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-top:22px}
+.detail-panel{background:#111823;border:1px solid #283342;padding:24px;border-radius:8px}
+.detail-panel h2{font-size:19px}
+.detail-panel p{font-size:13px;color:#a2adbc;line-height:1.8}
+.feature{padding:13px 0;border-bottom:1px solid #293443;font-size:13px;color:#c3ccd7}
+.feature span{float:right;color:#70d9a3}
+.download-card{background:#171f2c;border:1px solid #303c4c;border-radius:7px;padding:18px;margin-top:15px}
+.download-card h3{font-size:15px}
+.download-card p{font-size:12px}
+.download-card button{width:100%;margin-top:10px}
+.tabs{display:flex;gap:8px;margin:20px 0}
+.tab{background:#202b3b;color:#b7c1ce;border:1px solid #394659;padding:12px 17px;border-radius:5px}
+.tab.active{background:#ed354e;color:white;border-color:#ed354e}
+#tabContent{min-height:140px}
+.notice{padding:13px;background:#242b19;border:1px solid #59613a;color:#e5e9ba;border-radius:6px;font-size:12px;line-height:1.7;margin-top:15px}
+#toast{position:fixed;bottom:25px;right:25px;background:#202b3b;border:1px solid #ed354e;padding:17px 22px;border-radius:7px;display:none;z-index:30;max-width:300px;font-size:13px;box-shadow:0 10px 35px #0009}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;align-items:center;justify-content:center;padding:20px}
+.modalbox{background:#141c28;border:1px solid #394658;border-radius:10px;padding:30px;max-width:420px;width:100%;text-align:center}
+.modalbox p{color:#aab5c4;font-size:14px;line-height:1.7}
+@media(max-width:950px){.games{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){
+ nav{display:none}.games{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:37px}.bottom,.detail-content{grid-template-columns:1fr}
+}
+@media(max-width:420px){.games{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo" onclick="home()">NEX<span>US</span></div>
+ <nav>
+  <a onclick="home()">Ana Sayfa</a>
+  <a onclick="home();document.getElementById('games').scrollIntoView()">Oyunlar</a>
+  <a onclick="home();document.getElementById('updates').scrollIntoView()">Güncellemeler</a>
+  <a onclick="home();document.getElementById('community').scrollIntoView()">Topluluk</a>
+ </nav>
+ <button class="login" onclick="notify('Hesap sistemi demo modundadır.')">Hesap</button>
+</header>
+
+<!-- ANA SAYFA -->
+<div id="homePage">
+<section class="hero">
+ <small>ULTIMATE GAMING COMMUNITY</small>
+ <h1>YOUR GAME.<br><span>YOUR RULES.</span></h1>
+ <p>En sevdiğin oyunlar için modlar, topluluk içerikleri ve oyun deneyimini geliştiren özel araçlar tek platformda.</p>
+ <button class="primary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">OYUNLARI KEŞFET ↓</button>
+</section>
+
+<main class="container">
+ <div class="stats">
+  <div class="stat"><strong>20+</strong><span>Oyun kategorisi</span></div>
+  <div class="stat"><strong>150+</strong><span>Topluluk içeriği</span></div>
+  <div class="stat"><strong>24/7</strong><span>Platform erişimi</span></div>
+  <div class="stat"><strong>2026</strong><span>Platform sürümü</span></div>
+ </div>
+
+ <section id="games">
+  <div class="head">
+   <h2>OYUN KÜTÜPHANESİ</h2>
+   <span>GAME CENTER / 01</span>
+  </div>
+  <input class="search" id="search" placeholder="Oyun ara..." oninput="renderGames()">
+  <div class="filters">
+   <button class="filter active" onclick="setFilter('all',this)">Tümü</button>
+   <button class="filter" onclick="setFilter('action',this)">Aksiyon</button>
+   <button class="filter" onclick="setFilter('competitive',this)">Rekabetçi</button>
+   <button class="filter" onclick="setFilter('sandbox',this)">Sandbox</button>
+   <button class="filter" onclick="setFilter('simulation',this)">Simülasyon</button>
+   <button class="filter" onclick="setFilter('horror',this)">Korku</button>
+  </div>
+  <div class="games" id="gameGrid"></div>
+ </section>
+
+ <div class="bottom">
+  <section class="panel" id="community">
+   <h2>NEXUS COMMUNITY</h2>
+   <p>Oyun dünyasından haberler, topluluk içerikleri, rehberler ve yeni güncellemeler. NEXUS oyun topluluğuna hoş geldin.</p>
+   <button class="primary" onclick="notify('Topluluk sayfası demo modunda.')">TOPLULUĞU KEŞFET</button>
+  </section>
+  <section class="panel" id="updates">
+   <h3>SON GÜNCELLEMELER</h3>
+   <div class="update">NEXUS platform arayüzü <span>v2.5</span></div>
+   <div class="update">Yeni oyunlar eklendi <span>NEW</span></div>
+   <div class="update">Oyun kataloğu yenilendi <span>2026</span></div>
+   <div class="update">Demo sistemi aktif <span>LIVE</span></div>
+  </section>
+ </div>
+</main>
+</div>
+
+<!-- OYUN DETAY SAYFASI -->
+<section id="detail">
+ <button class="back" onclick="home()">← GERİ DÖN</button>
+ <div class="detail-hero">
+  <img id="detailImage" src="" alt="">
+  <div class="detail-title">
+   <span class="tag" id="detailTag"></span>
+   <h1 id="detailName"></h1>
+   <span style="color:#ccd3df;font-size:12px">NEXUS GAME CENTER</span>
+  </div>
+ </div>
+
+ <div class="detail-content">
+  <div>
+   <div class="detail-panel">
+    <h2 id="aboutTitle">Oyun hakkında</h2>
+    <p id="detailDescription"></p>
+    <div class="tabs">
+     <button class="tab active" onclick="changeTab('features',this)">Özellikler</button>
+     <button class="tab" onclick="changeTab('mods',this)">Mod / Menü</button>
+     <button class="tab" onclick="changeTab('info',this)">Bilgiler</button>
+    </div>
+    <div id="tabContent"></div>
+   </div>
+   <div class="notice">
+    NEXUS DEMO: Bu sayfadaki mod ve menü tanıtımları örnek içeriktir. Gerçek hile yazılımı veya indirme dosyası sunulmaz.
+   </div>
+  </div>
+
+  <aside>
+   <div class="detail-panel">
+    <h2>OYUN BİLGİLERİ</h2>
+    <div class="feature">Platform <span>PC</span></div>
+    <div class="feature">Kategori <span id="detailCategory"></span></div>
+    <div class="feature">İçerik durumu <span>DEMO</span></div>
+    <div class="feature">NEXUS sürümü <span>2.5</span></div>
+    <div class="download-card">
+     <span class="tag">NEXUS CONTENT CENTER</span>
+     <h3>Mod Menü Tanıtımı</h3>
+     <p>Bu oyun için hazırlanan örnek mod menüsü sayfasını incele.</p>
+     <button class="primary" onclick="changeTab('mods',document.querySelectorAll('.tab')[1]);document.getElementById('tabContent').scrollIntoView({behavior:'smooth'})">MENÜLERİ GÖR</button>
+    </div>
+    <div class="download-card">
+     <h3>Demo İşlemi</h3>
+     <p>Dosya indirme özelliği aktif değildir.</p>
+     <button class="primary" onclick="notify('Bu bir NEXUS demo sitesidir. Dosya indirilmedi.')">DEMOYU DENE</button>
+    </div>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<footer>
+NEXUS GAMING COMMUNITY © 2026<br><br>
+Bu site bir tasarım demosudur. Gerçek oyun dosyası dağıtımı veya indirme yapılmaz.
+</footer>
+
+<div id="toast"></div>
+
+<script>
+const games=[
+{name:"Grand Theft Auto V",cat:"action",type:"ACTION",desc:"Los Santos dünyası, araçlar, karakterler ve topluluk modifikasyonları.",img:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271590/library_hero.jpg"},
+{name:"Roblox",cat:"sandbox",type:"SANDBOX",desc:"Roblox deneyimleri, rehberler ve topluluk içerikleri.",img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900"},
+{name:"ROB RUN",cat:"action",type:"ARCADE",desc:"Koşu, parkur ve arcade oyun deneyimi.",img:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=900"},
+{name:"Rocket League",cat:"competitive",type:"SPORTS",desc:"Araç futbolu, rekabetçi maçlar ve topluluk içerikleri.",img:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252950/library_hero.jpg"},
+{name:"FiveM",cat:"action",type:"ROLEPLAY",desc:"GTA V rol yapma sunucuları ve topluluk rehberleri.",img:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271590/library_hero.jpg"},
+{name:"Minecraft",cat:"sandbox",type:"SANDBOX",desc:"Haritalar, kaynak paketleri ve mod toplulukları.",img:"https://images.unsplash.com/photo-1607513746994-51f730a44832?w=900"},
+{name:"Counter-Strike 2",cat:"competitive",type:"FPS",desc:"Rekabetçi FPS rehberleri ve oyun içerikleri.",img:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/library_hero.jpg"},
+{name:"VALORANT",cat:"competitive",type:"FPS",desc:"Ajan rehberleri, taktikler ve topluluk içerikleri.",img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900"},
+{name:"PUBG",cat:"action",type:"BATTLE ROYALE",desc:"Hayatta kalma ve oyun rehberleri.",img:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/578080/library_hero.jpg"},
+{name:"Fortnite",cat:"action",type:"BATTLE ROYALE",desc:"Oyun modları ve topluluk içerikleri.",img:"https://images.unsplash.com/photo-1589241062272-c0a000072dfa?w=900"},
+{name:"Rust",cat:"sandbox",type:"SURVIVAL",desc:"Hayatta kalma ve üs kurma rehberleri.",img:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252490/library_hero.jpg"},
+{name:"Euro Truck Simulator 2",cat:"simulation",type:"SIMULATION",desc:"Tır sürüşü ve yolculuk topluluğu.",img:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/227300/library_hero.jpg"},
+{name:"BeamNG.drive",cat:"simulation",type:"SIMULATION",desc:"Araç fiziği ve sürüş deneyimleri.",img:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/284160/library_hero.jpg"},
+{name:"Forza Horizon 5",cat:"simulation",type:"RACING",desc:"Yarış, araçlar ve açık dünya içerikleri.",img:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1551360/library_hero.jpg"},
+{name:"Lethal Company",cat:"horror",type:"HORROR",desc:"Co-op korku oyunu rehberleri.",img:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1966720/library_hero.jpg"},
+{name:"Phasmophobia",cat:"horror",type:"HORROR",desc:"Hayalet araştırmaları ve takım rehberleri.",img:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/739630/library_hero.jpg"},
+{name:"Among Us",cat:"action",type:"SOCIAL",desc:"Arkadaşlarla oynanacak eğlenceli içerikler.",img:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/945360/library_hero.jpg"},
+{name:"Rainbow Six Siege",cat:"competitive",type:"TACTICAL FPS",desc:"Operatör ve takım taktikleri.",img:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/359550/library_hero.jpg"},
+{name:"Apex Legends",cat:"competitive",type:"BATTLE ROYALE",desc:"Karakter ve rekabetçi oyun rehberleri.",img:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172470/library_hero.jpg"},
+{name:"The Sims 4",cat:"simulation",type:"SIMULATION",desc:"Yapı, karakter ve topluluk içerikleri.",img:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222670/library_hero.jpg"}
+];
+
+let current="all";
+let selected=null;
+
+function renderGames(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=games.map((g,i)=>({...g,index:i})).filter(g=>
+ (current==="all"||g.cat===current)&&g.name.toLowerCase().includes(q)
+ );
+ document.getElementById("gameGrid").innerHTML=list.map(g=>`
+ <article class="game">
+ <img src="${g.img}" alt="${g.name}" loading="lazy"
+ onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900'">
+ <div class="gamebody">
+ <span class="tag">${g.type}</span>
+ <h3>${g.name}</h3>
+ <p>${g.desc}</p>
+ <div class="meta"><span>● Community</span><span>2026</span></div>
+ <button onclick="openGame(${g.index})">İNCELE →</button>
+ </div></article>`).join("");
+ if(!list.length)document.getElementById("gameGrid").innerHTML="<p>Aradığın oyun bulunamadı.</p>";
+}
+
+function setFilter(cat,btn){
+ current=cat;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
+ renderGames();
+}
+
+function openGame(index){
+ selected=games[index];
+ document.getElementById("homePage").style.display="none";
+ document.getElementById("detail").style.display="block";
+ document.getElementById("detailName").textContent=selected.name;
+ document.getElementById("detailTag").textContent=selected.type;
+ document.getElementById("detailImage").src=selected.img;
+ document.getElementById("detailDescription").textContent=selected.desc+" NEXUS oyun merkezinde bu oyun için hazırlanmış tanıtımları, rehberleri ve topluluk içeriklerini inceleyebilirsin.";
+ document.getElementById("detailCategory").textContent=selected.type;
+ changeTab("features",document.querySelector(".tab"));
+ window.scrollTo(0,0);
+}
+
+function home(){
+ document.getElementById("detail").style.display="none";
+ document.getElementById("homePage").style.display="block";
+ window.scrollTo(0,0);
+}
+
+function changeTab(tab,btn){
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ const area=document.getElementById("tabContent");
+
+ if(tab==="features"){
+ area.innerHTML=`
+ <h3>Oyun özellikleri</h3>
+ <div class="feature">Oyun rehberleri <span>AVAILABLE</span></div>
+ <div class="feature">Topluluk içerikleri <span>AVAILABLE</span></div>
+ <div class="feature">Modifikasyon tanıtımları <span>DEMO</span></div>
+ <div class="feature">Sürüm bilgileri <span>AVAILABLE</span></div>`;
+ }
+ else if(tab==="mods"){
+ area.innerHTML=`
+ <h3>${selected.name} - Mod & Menü Merkezi</h3>
+ <p>Bu bölümde örnek mod menüsü tanıtımları yer alır.</p>
+ <div class="download-card">
+ <span class="tag">NEXUS DEMO / 01</span>
+ <h3>Premium Menu</h3>
+ <p>Örnek arayüz tasarımı. Özellikler ve menü düzeni tanıtımı.</p>
+ <button class="primary" onclick="notify('Premium Menu: Bu yalnızca görsel bir demodur.')">İNCELE</button>
+ </div>
+ <div class="download-card">
+ <span class="tag">NEXUS DEMO / 02</span>
+ <h3>Community Edition</h3>
+ <p>Topluluk içerikleri ve arayüz tanıtımı.</p>
+ <button class="primary" onclick="notify('Community Edition: Demo içerik.')">İNCELE</button>
+ </div>`;
+ }
+ else{
+ area.innerHTML=`
+ <h3>Teknik bilgiler</h3>
+ <div class="feature">Oyun: <span>${selected.name}</span></div>
+ <div class="feature">Kategori: <span>${selected.type}</span></div>
+ <div class="feature">Platform: <span>PC</span></div>
+ <div class="feature">İçerik: <span>DEMO</span></div>
+ <div class="feature">Site sürümü: <span>2.5</span></div>`;
+ }
+}
+
+function notify(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>toast.style.display="none",3000);
+}
+
+renderGames();
+</script>
+</body>
+</html>
